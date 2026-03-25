@@ -1,0 +1,12 @@
+[target.thumbv6m-none-eabi]
+# When running "cargo run", elf2uf2-rs will run next
+runner = "elf2uf2-rs -d"
+
+[build]
+target = "thumbv6m-none-eabi"
+
+[target.'cfg(all(target_arch = "arm", target_os = "none"))']
+rustflags = [
+  "-C", "link-arg=-Tlink.x", # Use link script of cortex-m-rt
+  "-C", "link-arg=-Tdefmt.x",
+]
